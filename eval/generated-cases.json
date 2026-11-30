@@ -60,302 +60,11 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-filtering-easy-076",
+    "id": "gen-L1-filtering-easy-079",
     "level": 1,
     "category": "filtering",
     "prompt": "Show only rows where X is 'val'",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter(columnName, value)"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-filtering-easy-077",
-    "level": 1,
-    "category": "filtering",
-    "prompt": "Show only rows where Y is 'val'",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter(columnName, value)"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-filtering-easy-078",
-    "level": 1,
-    "category": "filtering",
-    "prompt": "Clear all filters",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "clearFilters()"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sorting-easy-004",
-    "level": 1,
-    "category": "sorting",
-    "prompt": "sort the values in column A in alphabetical order",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:foo | B2:bar\nA3:baz | B3:qux",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "sortByColumn('A', true)"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sorting-easy-005",
-    "level": 1,
-    "category": "sorting",
-    "prompt": "sort the values in column B in ascending order",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:foo | B2:10\nA3:baz | B3:20",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "sortByColumn('B', true)"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sorting-easy-006",
-    "level": 1,
-    "category": "sorting",
-    "prompt": "sort the values in column A in alphabetical order (only 1 row)",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:foo | B2:bar",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "sortByColumn('A', true)"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formatting-easy-004",
-    "level": 1,
-    "category": "formatting",
-    "prompt": "Make the numbers in cell A1 show as integers",
-    "workbook": "Headers: A1=1.5 | B1=Y\nData:\nA2=3.14 | B2=val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter('A1', 'integer')"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formatting-easy-005",
-    "level": 1,
-    "category": "formatting",
-    "prompt": "Make the text in cell B1 bold",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2=val | B2=Hello",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter('B1', 'bold')"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formatting-easy-006",
-    "level": 1,
-    "category": "formatting",
-    "prompt": "Make the numbers in cell A2 show as currency with 2 decimal places",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2=10.5 | B2=val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter('A2', 'currency')"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formulas-easy-094",
-    "level": 1,
-    "category": "formulas",
-    "prompt": "in cell C2 write a formula that shows the value of A2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20\nC2: ",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "workbook.tables.addFormula"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formulas-easy-095",
-    "level": 1,
-    "category": "formulas",
-    "prompt": "in cell D2 write a formula that shows the sum of A2 and B2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20\nD2: ",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "workbook.tables.addFormula"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-formulas-easy-096",
-    "level": 1,
-    "category": "formulas",
-    "prompt": "in cell E2 write a formula that shows the average of A2 and B2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20\nE2: ",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "workbook.tables.addFormula"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-conditional-formatting-easy-622",
-    "level": 1,
-    "category": "conditional formatting",
-    "prompt": "Highlight cells in the X column green if equal to 1",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:1 | B2:2\nA3:1 | B3:3",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "conditionalFormats.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-conditional-formatting-easy-623",
-    "level": 1,
-    "category": "conditional formatting",
-    "prompt": "Highlight cells in the Y column red if greater than 2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:1 | B2:1\nA3:1 | B3:4",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "conditionalFormats.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-conditional-formatting-easy-624",
-    "level": 1,
-    "category": "conditional formatting",
-    "prompt": "Highlight cells in the X column yellow if less than 2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:1 | B2:1\nA3:1 | B3:1",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "conditionalFormats.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-data-manipulation-easy-076",
-    "level": 1,
-    "category": "data manipulation",
-    "prompt": "Copy the value in cell A1 and paste it into cell B1",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "copyValue",
-      "pasteInto"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-data-manipulation-easy-077",
-    "level": 1,
-    "category": "data manipulation",
-    "prompt": "Clear the content in cell A2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "clearContent"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-data-manipulation-easy-078",
-    "level": 1,
-    "category": "data manipulation",
-    "prompt": "Copy the value in cell B1 and paste it into cell A2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "copyValue",
-      "pasteInto"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sheet-operations-easy-001",
-    "level": 1,
-    "category": "sheet operations",
-    "prompt": "Hide the first row so it doesn't take up space",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "names.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sheet-operations-easy-002",
-    "level": 1,
-    "category": "sheet operations",
-    "prompt": "Show only the values greater than 5 in column A",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:5 | A3:10 | B2:val | B3:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "applyColumnFilter",
-      "clearFilters"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-sheet-operations-easy-003",
-    "level": 1,
-    "category": "sheet operations",
-    "prompt": "Sort the data in column A in ascending order",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | A3:5 | B2:val | B3:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "sortByColumn"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-question-handling-easy-094",
-    "level": 1,
-    "category": "question handling",
-    "prompt": "What is the value in cell A2?",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "tables.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-question-handling-easy-095",
-    "level": 1,
-    "category": "question handling",
-    "prompt": "Is cell B2 empty?",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "dataValidation"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-question-handling-easy-096",
-    "level": 1,
-    "category": "question handling",
-    "prompt": "How many columns of data do I have?",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "autofitColumns"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-edge-cases-easy-082",
-    "level": 1,
-    "category": "edge cases",
-    "prompt": "filter the X column to show only values equal to 'val'",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:other\nA3:val | B3:other\nA4:other | B4:other",
     "mustHaveCode": true,
     "requiredPatterns": [
       "applyColumnFilter('X', 'val')"
@@ -363,23 +72,23 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-edge-cases-easy-083",
+    "id": "gen-L1-filtering-easy-080",
     "level": 1,
-    "category": "edge cases",
-    "prompt": "sort the Y column in ascending order",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:5\nA3:val | B3:2",
+    "category": "filtering",
+    "prompt": "Show only rows where Y is 'other'",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:other\nA4:other | B4:other",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "sortByColumn('Y', true)"
+      "applyColumnFilter('Y', 'other')"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-edge-cases-easy-084",
+    "id": "gen-L1-filtering-easy-081",
     "level": 1,
-    "category": "edge cases",
-    "prompt": "clear all filters from the X column",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
+    "category": "filtering",
+    "prompt": "Clear all filters",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:other\nA4:other | B4:other",
     "mustHaveCode": true,
     "requiredPatterns": [
       "clearFilters()"
@@ -387,60 +96,123 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-data-validation-easy-094",
+    "id": "gen-L1-sorting-easy-007",
     "level": 1,
-    "category": "data validation",
-    "prompt": "add a dropdown list to column A that only allows 'yes' or 'no'",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "category": "sorting",
+    "prompt": "sort the values in column A in alphabetical order",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:cat\nA3:dog\nA4:elephant",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "dataValidation.add"
+      "sortByColumn('A', true)"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-data-validation-easy-095",
+    "id": "gen-L1-sorting-easy-008",
     "level": 1,
-    "category": "data validation",
-    "prompt": "make sure column B only accepts whole numbers between 1 and 2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:1\nA3:val | B3:2",
+    "category": "sorting",
+    "prompt": "sort the values in column B in ascending order",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:5\nA3:val | B3:2\nA4:val | B4:8",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "applyColumnFilter('B', 1)",
-      "applyColumnFilter('B', 2)"
+      "sortByColumn('B', true)"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-data-validation-easy-096",
+    "id": "gen-L1-sorting-easy-009",
     "level": 1,
-    "category": "data validation",
-    "prompt": "add a dropdown list to column C that only allows 'low' or 'high'",
-    "workbook": "Headers: A1=X | B1=Y | C1=Z\nData:\nA2:val | B2:val | C2:val\nA3:val | B3:val | C3:low",
+    "category": "sorting",
+    "prompt": "sort the values in column A in alphabetical order (only 2 rows)",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:cat\nA3:dog",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "dataValidation.add"
+      "sortByColumn('A', true)"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-Hyperlinks-easy-004",
+    "id": "gen-L1-formatting-easy-007",
     "level": 1,
-    "category": "Hyperlinks",
-    "prompt": "Add a hyperlink to cell A1 with the text 'Link' that links to https://www.example.com",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2=https://www.example.com | B2=val",
+    "category": "formatting",
+    "prompt": "Make the numbers in cell A1 show as integers",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:10.5 | B1:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "names.add"
+      "tables.getCell('A1').numberFormat = \"0\""
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-Hyperlinks-easy-005",
+    "id": "gen-L1-formatting-easy-008",
     "level": 1,
-    "category": "Hyperlinks",
-    "prompt": "Create a hyperlink in cell B1 to https://www.example.org with the display text 'Click here'",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2=val | B2=https://www.example.org",
+    "category": "formatting",
+    "prompt": "Make the text in cell B1 bold",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:10.5 | B1:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "tables.getCell('B1').font.bold = true"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-formatting-easy-009",
+    "level": 1,
+    "category": "formatting",
+    "prompt": "Make the numbers in cell A2 show as currency with 2 decimal places",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:10.5 | B1:val\nA2:20",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "tables.getCell('A2').numberFormat = \"$0.00\""
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-formulas-easy-097",
+    "level": 1,
+    "category": "formulas",
+    "prompt": "in cell C2 write a formula that shows the value of A2",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "names.add",
+      "names.definedNames.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-formulas-easy-098",
+    "level": 1,
+    "category": "formulas",
+    "prompt": "in cell D2 write a formula that shows the value of B2",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "names.add",
+      "names.definedNames.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-formulas-easy-099",
+    "level": 1,
+    "category": "formulas",
+    "prompt": "in cell E2 write a formula that shows the sum of A2 and B2",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:10 | B2:20",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "names.add",
+      "names.definedNames.add",
+      "tables.getCell"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-conditional-formatting-easy-625",
+    "level": 1,
+    "category": "conditional formatting",
+    "prompt": "Highlight cells in the X column green if equal to 0",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:0 | B2:val\nA3:0 | B3:val",
     "mustHaveCode": true,
     "requiredPatterns": [
       "conditionalFormats.add"
@@ -448,46 +220,74 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-Hyperlinks-easy-006",
+    "id": "gen-L1-conditional-formatting-easy-626",
     "level": 1,
-    "category": "Hyperlinks",
-    "prompt": "Add a hyperlink to cell A1 that links to https://www.example.net",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2=https://www.example.net | B2=val",
+    "category": "conditional formatting",
+    "prompt": "Highlight cells in the Y column red if equal to val",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "dataValidation.add"
+      "conditionalFormats.add"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-Page-Layout-easy-092",
-    "level": 2,
-    "category": "Page Layout",
-    "prompt": "Set the page orientation to Landscape for a worksheet with a single row of data.",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "id": "gen-L1-conditional-formatting-easy-627",
+    "level": 1,
+    "category": "conditional formatting",
+    "prompt": "Highlight cells in the X column yellow if greater than 0",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:1 | B2:val\nA3:1 | B3:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "autofitColumns"
+      "conditionalFormats.add"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-Page-Layout-easy-093",
-    "level": 2,
-    "category": "Page Layout",
-    "prompt": "Autofit column A for a worksheet with a single row of data.",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "id": "gen-L1-data-manipulation-easy-079",
+    "level": 1,
+    "category": "data manipulation",
+    "prompt": "Copy the value in cell A1 and paste it into cell B2",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val\nA2:val | B2:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "autofitColumns"
+      "tables.add",
+      "tables.getCell",
+      "tables.setValue"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-Page-Layout-easy-094",
-    "level": 2,
-    "category": "Page Layout",
-    "prompt": "Freeze the first row of a worksheet with a single row of data.",
+    "id": "gen-L1-data-manipulation-easy-080",
+    "level": 1,
+    "category": "data manipulation",
+    "prompt": "Clear the content in cell A2",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "tables.getCell",
+      "tables.setValue"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-data-manipulation-easy-081",
+    "level": 1,
+    "category": "data manipulation",
+    "prompt": "Copy the value in cell B1 and paste it into cell A1",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "tables.getCell",
+      "tables.setValue"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-sheet-operations-easy-004",
+    "level": 1,
+    "category": "sheet operations",
+    "prompt": "Hide the first row so it doesn't take up space",
     "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
     "mustHaveCode": true,
     "requiredPatterns": [
@@ -496,7 +296,213 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-tables-easy-261",
+    "id": "gen-L1-sheet-operations-easy-005",
+    "level": 1,
+    "category": "sheet operations",
+    "prompt": "Show only the values greater than 0 in column A",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:1 | B2:val\nA3:2 | B3:val\nA4:0 | B4:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "applyColumnFilter"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-sheet-operations-easy-006",
+    "level": 1,
+    "category": "sheet operations",
+    "prompt": "Sort the data in column A in ascending order",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:2 | B2:val\nA3:1 | B3:val\nA4:3 | B4:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "sortByColumn"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-question-handling-easy-097",
+    "level": 1,
+    "category": "question handling",
+    "prompt": "What is the value in cell A1?",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "names.add",
+      "names.get"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-question-handling-easy-098",
+    "level": 1,
+    "category": "question handling",
+    "prompt": "Is cell B1 empty?",
+    "workbook": "Headers: A1=X | B1=\nData:\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "dataValidation.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-question-handling-easy-099",
+    "level": 1,
+    "category": "question handling",
+    "prompt": "How many cells are there in the workbook?",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "tables.add",
+      "tables.getCell"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-edge-cases-easy-085",
+    "level": 1,
+    "category": "edge cases",
+    "prompt": "filter the X column to show only values equal to 'val'",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val\nA4:foo | B4:foo",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "applyColumnFilter('X', 'val')"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-edge-cases-easy-086",
+    "level": 1,
+    "category": "edge cases",
+    "prompt": "sort the Y column in ascending order",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:foo\nA3:val | B3:bar\nA4:foo | B4:baz",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "sortByColumn('Y', true)"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-edge-cases-easy-087",
+    "level": 1,
+    "category": "edge cases",
+    "prompt": "clear all filters from the X column",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val\nA4:foo | B4:foo",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "clearFilters()"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-data-validation-easy-097",
+    "level": 1,
+    "category": "data validation",
+    "prompt": "add a dropdown list to column A that only allows 'yes'",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:yes | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "dataValidation.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-data-validation-easy-098",
+    "level": 1,
+    "category": "data validation",
+    "prompt": "make sure column B only accepts whole numbers between 1 and 5",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:1\nA3:val | B3:2\nA4:val | B4:3\nA5:val | B5:4\nA6:val | B6:5",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "dataValidation.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-data-validation-easy-099",
+    "level": 1,
+    "category": "data validation",
+    "prompt": "add a dropdown list to column C that only allows 'low'",
+    "workbook": "Headers: A1=X | B1=Y | C1=Z\nData:\nA2:val | B2:val | C2:low",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "dataValidation.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-Hyperlinks-easy-007",
+    "level": 1,
+    "category": "Hyperlinks",
+    "prompt": "Add a hyperlink to cell A1 with the text 'Link' that links to https://www.example.com",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:Link | B1:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.getRange('A1').hyperlinks.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-Hyperlinks-easy-008",
+    "level": 1,
+    "category": "Hyperlinks",
+    "prompt": "Create a hyperlink in cell B1 to https://www.example.org with the display text 'Click here'",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:Click here",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.getRange('B1').hyperlinks.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L1-Hyperlinks-easy-009",
+    "level": 1,
+    "category": "Hyperlinks",
+    "prompt": "Add a hyperlink to cell A1 that links to https://www.example.net",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.getRange('A1').hyperlinks.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L2-Page-Layout-easy-095",
+    "level": 2,
+    "category": "Page Layout",
+    "prompt": "Set the page margins to 1 inch for a new worksheet.",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.setPageMargins(1)"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L2-Page-Layout-easy-096",
+    "level": 2,
+    "category": "Page Layout",
+    "prompt": "Insert a page break after row 2 in a worksheet with a single row of data.",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val\nA3:val | B3:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.insertPageBreak(2)"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L2-Page-Layout-easy-097",
+    "level": 2,
+    "category": "Page Layout",
+    "prompt": "Set the paper size to A4 for a new worksheet.",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "workbook.setPaperSize('A4')"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L2-tables-easy-264",
     "level": 2,
     "category": "tables",
     "prompt": "Create a table with one column and one row of data",
@@ -508,62 +514,46 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-tables-easy-262",
+    "id": "gen-L2-tables-easy-265",
     "level": 2,
     "category": "tables",
-    "prompt": "Insert a table with a header into a new worksheet",
+    "prompt": "Insert a table with a header into an existing worksheet",
     "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "tables.add",
-      "names.add"
+      "tables.add"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-tables-easy-263",
+    "id": "gen-L2-tables-easy-266",
     "level": 2,
     "category": "tables",
-    "prompt": "Create a table with two columns and one row of data",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "prompt": "Create a table with one column and two rows of data",
+    "workbook": "Headers: A1=X\nData:\nA2:val\nA3:val",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "tables.add",
-      "autofitColumns"
+      "tables.add"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-Shapes-easy-091",
+    "id": "gen-L1-Shapes-easy-094",
     "level": 1,
     "category": "Shapes",
-    "prompt": "Insert a circle shape in cell A1 of a worksheet with a single data row",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
+    "prompt": "Insert a circle shape in cell A1 of a worksheet with no data",
+    "workbook": "Headers: A1=X | B1=Y\nData:\n",
     "mustHaveCode": true,
     "requiredPatterns": [
-      "tables.add",
       "shapes.add"
     ],
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L1-Shapes-easy-092",
+    "id": "gen-L1-Shapes-easy-095",
     "level": 1,
     "category": "Shapes",
-    "prompt": "Insert a square shape in cell A1 of a worksheet with a single data row and a header row",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
-    "mustHaveCode": true,
-    "requiredPatterns": [
-      "tables.add",
-      "shapes.add"
-    ],
-    "forbiddenPatterns": []
-  },
-  {
-    "id": "gen-L1-Shapes-easy-093",
-    "level": 1,
-    "category": "Shapes",
-    "prompt": "Insert a triangle shape in cell A1 of a worksheet with no data",
+    "prompt": "Insert a square shape in cell A1 of a worksheet with a single data row",
     "workbook": "Headers: A1=X | B1=Y\nData:\nA2:val | B2:val",
     "mustHaveCode": true,
     "requiredPatterns": [
@@ -572,11 +562,23 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-named-ranges-easy-076",
+    "id": "gen-L1-Shapes-easy-096",
+    "level": 1,
+    "category": "Shapes",
+    "prompt": "Insert a triangle shape in cell A1 of a worksheet with a header row",
+    "workbook": "Headers: A1=X | B1=Y\nData:\n",
+    "mustHaveCode": true,
+    "requiredPatterns": [
+      "shapes.add"
+    ],
+    "forbiddenPatterns": []
+  },
+  {
+    "id": "gen-L2-named-ranges-easy-079",
     "level": 2,
     "category": "named ranges",
     "prompt": "Create a named range called SingleValue that covers the cell A1",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:10",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val",
     "mustHaveCode": true,
     "requiredPatterns": [
       "names.add"
@@ -584,11 +586,11 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-named-ranges-easy-077",
+    "id": "gen-L2-named-ranges-easy-080",
     "level": 2,
     "category": "named ranges",
     "prompt": "Create a named range called MyRange that covers the cells A1 and A2",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:10\nA2:20",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | A2:val | B1:val | B2:val",
     "mustHaveCode": true,
     "requiredPatterns": [
       "names.add"
@@ -596,11 +598,11 @@
     "forbiddenPatterns": []
   },
   {
-    "id": "gen-L2-named-ranges-easy-078",
+    "id": "gen-L2-named-ranges-easy-081",
     "level": 2,
     "category": "named ranges",
     "prompt": "Create a named range called TopLeft that covers the cell A1",
-    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:5",
+    "workbook": "Headers: A1=X | B1=Y\nData:\nA1:val | B1:val",
     "mustHaveCode": true,
     "requiredPatterns": [
       "names.add"

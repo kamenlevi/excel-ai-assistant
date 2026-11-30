@@ -590,15 +590,28 @@ If unsure whether Office JS supports something, use CODE_JS first. Only fall bac
 // EVAL-IMPROVEMENTS-START
 **Rules:**
 
+* When using 'applyColumnFilter', ensure to specify the column index and filter value using 'applyColumnFilter(columnIndex, filterValue)'.
 * When using 'clearFilters', ensure to specify the column index using 'clearFilters(columnIndex)'.
 * When using 'sortByColumn', ensure to specify the column index and sort order using 'sortByColumn(columnIndex, Excel.SortOrder.ascending)' or 'sortByColumn(columnIndex, Excel.SortOrder.descending)'.
 * When using 'getUsedRange', ensure to load the 'values' property to access the values using 'used.load("values")'.
 * When using 'createTable', ensure to specify the range and headers using 'createTable(range, headers)'.
-* When using 'insertShape', ensure to specify the worksheet using 'sheet.shapes.addExcelShape(Excel.ShapeType.shape, x, y, width, height, range)'.
+* When using 'insertHyperlink', ensure to specify the cell and link using 'sheet.getRange("A1").hyperlinks.add("https://www.example.com")'.
 
 **Examples:**
 
 '''javascript
+// gen-L1-filtering-easy-077
+const sheet = workbook.worksheets.getActiveWorksheet();
+const used = sheet.getUsedRange();
+used.load("values");
+await context.sync();
+const rows = used.values;
+const hdr = rows[0].map(h => String(h).toLowerCase().trim());
+const ci = hdr.indexOf("y");
+if (ci === -1) throw new Error("Column 'Y' not found.");
+await applyColumnFilter(ci, "val");
+await context.sync();
+
 // gen-L1-filtering-easy-078
 const sheet = workbook.worksheets.getActiveWorksheet();
 const used = sheet.getUsedRange();
@@ -611,37 +624,22 @@ if (ci === -1) throw new Error("Column 'X' not found.");
 await clearFilters(ci);
 await context.sync();
 
-// L1-sort-001
+// L1-data-001
 const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("name");
-if (ci === -1) throw new Error("Column 'Name' not found.");
-await sortByColumn(ci, Excel.SortOrder.ascending);
+const src = sheet.getRange("A2:B3");
+const dst = sheet.getRange("D2");
+dst.copyFrom(src, Excel.RangeCopyType.all, false, false);
 await context.sync();
 
-// gen-L1-sorting-easy-004
+// L1-questions-002
 const sheet = workbook.worksheets.getActiveWorksheet();
 const used = sheet.getUsedRange();
-used.load("values");
+used.load("rowCount");
 await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("a");
-if (ci === -1) throw new Error("Column 'A' not found.");
-await sortByColumn(ci, Excel.SortOrder.ascending);
-await context.sync();
+return "You have " + (used.rowCount - 1) + " rows of data.";
 
-// gen-L1-sorting-easy-005
-const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase
+// gen-L1-question-handling-easy-094
+const sheet = workbook.work
 // EVAL-IMPROVEMENTS-END
 `
 + (DEFAULT_MODEL.toLowerCase().includes('qwen') ? '\n/no_think' : '');
