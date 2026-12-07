@@ -3,37 +3,37 @@
   "filtering": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 66,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 77.6,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "sorting": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 79.8,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 52.4,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "formatting": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 84.8,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 84,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "formulas": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 92.8,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 92.2,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "conditional formatting": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 76.5,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 72,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "charts": {
     "level": 2,
@@ -45,58 +45,58 @@
   "data manipulation": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 87.8,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 61.4,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "sheet operations": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 87,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 82.2,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "question handling": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 42.4,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 43,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "edge cases": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 64,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 62.3,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "data validation": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 60.6,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 74,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "tables": {
     "level": 2,
     "masteredAt": "2026-05-05T10-06-14",
-    "lastScore": 65.3,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 89,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "named ranges": {
     "level": 2,
     "masteredAt": "2026-05-06T17-34-08",
-    "lastScore": 92.3,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 77.7,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "Hyperlinks": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 74,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 85.7,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "Comments": {
     "level": 2,
@@ -115,15 +115,15 @@
   "Page Layout": {
     "level": 2,
     "masteredAt": "2026-05-04T17-32-24",
-    "lastScore": 92.3,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 89.3,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   },
   "Shapes": {
     "level": 1,
     "masteredAt": null,
-    "lastScore": 79.3,
-    "lastRun": "2026-11-30T06-42-39",
-    "runsAtLevel": 0
+    "lastScore": 69.7,
+    "lastRun": "2026-12-07T06-43-36",
+    "runsAtLevel": 1
   }
 }
