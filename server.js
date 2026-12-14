@@ -590,61 +590,39 @@ If unsure whether Office JS supports something, use CODE_JS first. Only fall bac
 // EVAL-IMPROVEMENTS-START
 **Rules:**
 
-* When using 'clearFilters', ensure to specify the column index using 'clearFilters(columnIndex)'.
-* When using 'sortByColumn', ensure to specify the column index and sort order using 'sortByColumn(columnIndex, Excel.SortOrder.ascending)' or 'sortByColumn(columnIndex, Excel.SortOrder.descending)'.
-* When using 'setNumberFormat', ensure to load the 'numberFormat' property using 'used.load("numberFormat")'.
-* When using 'applyDataValidation', ensure to specify the column index and validation type using 'applyDataValidation(columnIndex, Excel.ValidationType.wholeNumber)'.
-* When using 'insertShape', ensure to specify the workbook object using 'workbook.shapes.add()'.
+* When using 'applyColumnFilter', ensure to specify the worksheet object using 'worksheet.applyColumnFilter()'.
+* When using 'sortByColumn', ensure to specify the worksheet object using 'worksheet.sortByColumn()'.
+* When using 'applyDataValidation', ensure to specify the worksheet object using 'worksheet.applyDataValidation()'.
+* When using 'insertShape', ensure to specify the worksheet object using 'worksheet.shapes.add()'.
+* When using 'createTable', ensure to specify the worksheet object using 'worksheet.createTable()'.
 
 **Examples:**
 
 '''javascript
-// L1-filter-003
+// L1-filter-002
 const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("name");
-if (ci === -1) throw new Error("Column 'Name' not found.");
-await clearFilters();
-await context.sync();
+sheet.applyColumnFilter("Status", "Active");
 
 // L1-sort-001
 const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("name");
-if (ci === -1) throw new Error("Column 'Name' not found.");
-await sortByColumn(ci, Excel.SortOrder.ascending);
-await context.sync();
+sheet.sortByColumn("Name", Excel.SortOrder.ascending);
 
-// L1-sort-002
+// L1-data-validation-easy-099
 const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("amount");
-if (ci === -1) throw new Error("Column 'Amount' not found.");
-await sortByColumn(ci, Excel.SortOrder.descending);
-await context.sync();
+sheet.applyDataValidation("C", Excel.ValidationType.list, ["low"]);
 
-// L1-format-003
+// L1-Shapes-easy-094
 const sheet = workbook.worksheets.getActiveWorksheet();
-const used = sheet.getUsedRange();
-used.load("values");
-used.load("numberFormat");
-await context.sync();
-const rows = used.values;
-const hdr = rows[0].map(h => String(h).toLowerCase().trim());
-const ci = hdr.indexOf("amount");
-if (ci
+sheet.shapes.add(Excel.ShapeType.circle, Excel.InsertShapePosition.relativeToCell, "A1", 1, 1, 1, 1);
+
+// L2-tables-easy-264
+const sheet = workbook.worksheets.getActiveWorksheet();
+sheet.createTable("A1:A1", { headerRow: true });
+
+// L2-tables-easy-265
+const sheet = workbook.worksheets.getActiveWorksheet();
+sheet.createTable("A1:B2", { headerRow: true });
+'''
 // EVAL-IMPROVEMENTS-END
 `
 + (DEFAULT_MODEL.toLowerCase().includes('qwen') ? '\n/no_think' : '');

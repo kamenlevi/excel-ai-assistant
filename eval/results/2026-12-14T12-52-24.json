@@ -1,0 +1,920 @@
+{
+  "timestamp": "2026-12-14T12-52-24",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "totalCostUSD": 0.007567919999999997,
+  "results": [
+    {
+      "id": "L1-filter-002",
+      "level": 1,
+      "category": "filtering",
+      "prompt": "show only rows where Status is Active",
+      "score": 47,
+      "reason": "A: 22\nThe code uses the correct Office JS API, `applyColumnFilter`, but lacks the necessary worksheet object reference.\n",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait applyColumnFilter(\"Status\", \"Active\");"
+    },
+    {
+      "id": "L1-filter-003",
+      "level": 1,
+      "category": "filtering",
+      "prompt": "clear all filters",
+      "score": 89,
+      "reason": "The code is mostly correct, but it lacks a crucial detail to fully address the request, and its approach could be improved by utilizing available helpers.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait clearFilters();"
+    },
+    {
+      "id": "gen-L1-filtering-easy-079",
+      "level": 1,
+      "category": "filtering",
+      "prompt": "Show only rows where X is 'val'",
+      "score": 47,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the crucial step of actually filtering the rows based on the condi",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "applyColumnFilter('X', 'val')"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nconst filterValues = [\"val\"];\nawait applyColumnFilter(\"X\", filterValues);"
+    },
+    {
+      "id": "gen-L1-filtering-easy-080",
+      "level": 1,
+      "category": "filtering",
+      "prompt": "Show only rows where Y is 'other'",
+      "score": 77,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't use the applyColumnFilter helper, which is a more efficient and ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "applyColumnFilter('Y', 'other')"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"y\");\nif (ci === -1) throw new Error(\"Column 'Y' not found.\");\nconst toShow = rows.filter(r => String(r[ci]).toLowerCase() === \"other\");\nsheet.getUsedRange().values = toShow;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-filtering-easy-081",
+      "level": 1,
+      "category": "filtering",
+      "prompt": "Clear all filters",
+      "score": 89,
+      "reason": "The code uses the correct Office JS APIs, fully addresses the request, and would execute without runtime errors, but it doesn't use best practices and helpers available in the Office JS API.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait clearFilters();\nawait context.sync();"
+    },
+    {
+      "id": "L1-sort-001",
+      "level": 1,
+      "category": "sorting",
+      "prompt": "sort the Name column A to Z",
+      "score": 67,
+      "reason": "The code lacks the `sortByColumn` method, which is not a standard Office",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"name\");\nif (ci === -1) throw new Error(\"Column 'Name' not found.\");\nawait sortByColumn(ci, Excel.SortOrder.ascending);\nawait context.sync();"
+    },
+    {
+      "id": "L1-sort-002",
+      "level": 1,
+      "category": "sorting",
+      "prompt": "sort by Amount from highest to lowest",
+      "score": 77,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't utilize the available helper methods for sorting, which is a mis",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"amount\");\nif (ci === -1) throw new Error(\"Column 'Amount' not found.\");\nawait sortByColumn(ci, Excel.SortOrder.descending);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-sorting-easy-007",
+      "level": 1,
+      "category": "sorting",
+      "prompt": "sort the values in column A in alphabetical order",
+      "score": 72,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the `sortByColumn` method which is not a standard Office JS API.\n\n",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "sortByColumn('A', true)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nawait sortByColumn(\"X\", true);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-sorting-easy-008",
+      "level": 1,
+      "category": "sorting",
+      "prompt": "sort the values in column B in ascending order",
+      "score": 67,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it's missing the `sortByColumn` method implementation, which is not a built",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "sortByColumn('B', true)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"y\");\nif (ci === -1) throw new Error(\"Column 'Y' not found.\");\nawait sortByColumn(ci, Excel.SortOrder.ascending);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-sorting-easy-009",
+      "level": 1,
+      "category": "sorting",
+      "prompt": "sort the values in column A in alphabetical order (only 2 rows)",
+      "score": 47,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary logic to sort the values in column A in alphabetical",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "sortByColumn('A', true)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nawait sortByColumn(\"X\", true);\nawait context.sync();"
+    },
+    {
+      "id": "L1-format-002",
+      "level": 1,
+      "category": "formatting",
+      "prompt": "add borders around all cells in the data range",
+      "score": 88,
+      "reason": "A: 23\nThe code uses real Office JS APIs, but it doesn't handle the case when the data range is not in the format A2:C, w",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "format.borders"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"rowCount, columnCount\");\nawait context.sync();\nconst range = sheet.getRange(\"A2:C\" + used.rowCount);\nrange.borders = {\n  top: { style: \"thin\" },\n  bottom: { style: \"thin\" },\n  left: { style: \"thin\" },\n  right: { style: \"thin\" }\n};\nawait context.sync();"
+    },
+    {
+      "id": "L1-format-003",
+      "level": 1,
+      "category": "formatting",
+      "prompt": "make column B numbers show as currency with 2 decimal places",
+      "score": 94,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, executes without runtime errors, and uses a straightforward approach, but could benefit from using the `applyNumberFormat` method for better performance and readability.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"numberFormat\");\nawait context.sync();\nawait setNumberFormat(\"B2:B3\", \"$#,##0.00\");"
+    },
+    {
+      "id": "gen-L1-formatting-easy-007",
+      "level": 1,
+      "category": "formatting",
+      "prompt": "Make the numbers in cell A1 show as integers",
+      "score": 89,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, and would execute without runtime errors, but it doesn't use best practices and helpers, instead manually implementing the solution.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.getCell('A1').numberFormat = \"0\""
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values, numberFormat\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nconst range = sheet.getRangeByIndexes(0, ci, 1, 1);\nrange.numberFormat = \"$#,##0\";\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-formatting-easy-008",
+      "level": 1,
+      "category": "formatting",
+      "prompt": "Make the text in cell B1 bold",
+      "score": 94,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, and would execute without runtime errors, but it doesn't use best practices or helpers for formatting.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.getCell('B1').font.bold = true"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst cell = sheet.getRange(\"B1\");\ncell.format.font.bold = true;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-formatting-easy-009",
+      "level": 1,
+      "category": "formatting",
+      "prompt": "Make the numbers in cell A2 show as currency with 2 decimal places",
+      "score": 94,
+      "reason": "The code is mostly correct, but it lacks a crucial step to ensure the number format is applied to the cell containing the value 20, and it uses the correct Office JS APIs.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.getCell('A2').numberFormat = \"$0.00\""
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"rowCount\");\nawait context.sync();\nawait setNumberFormat(\"A2:A2\", \"$#,##0.00\");"
+    },
+    {
+      "id": "L1-formulas-002",
+      "level": 1,
+      "category": "formulas",
+      "prompt": "add an AVERAGE formula in cell C2 for the range B2:B8",
+      "score": 88,
+      "reason": "The code is mostly correct but lacks error handling and best practices.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"C2\").formulas = [[\"=AVERAGE(B2:B8)\"]];\nawait context.sync();"
+    },
+    {
+      "id": "L1-formulas-003",
+      "level": 1,
+      "category": "formulas",
+      "prompt": "in cell D2 write an IF formula that shows Pass if C2 is greater than 50, otherwise Fail",
+      "score": 89,
+      "reason": "The code is mostly correct and complete, but it lacks best practices and uses a manual approach instead of available helpers.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"D2\").formulas = [[\"=IF(C2>50, \\\"Pass\\\", \\\"Fail\\\")\"]];\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-formulas-easy-097",
+      "level": 1,
+      "category": "formulas",
+      "prompt": "in cell C2 write a formula that shows the value of A2",
+      "score": 94,
+      "reason": "The code uses the correct Office JS APIs, fully addresses the request, would execute without runtime errors, and uses a straightforward approach, but lacks any consideration for potential errors or edge cases.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "names.add",
+        "names.definedNames.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"C2\").formulas = [[\"=A2\"]];\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-formulas-easy-098",
+      "level": 1,
+      "category": "formulas",
+      "prompt": "in cell D2 write a formula that shows the value of B2",
+      "score": 94,
+      "reason": "The code is mostly correct and complete, but it doesn't use best practices for handling asynchronous operations and doesn't check for potential errors in the worksheet or range.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "names.add",
+        "names.definedNames.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"D2\").formulas = [[\"=B2\"]];\r\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-formulas-easy-099",
+      "level": 1,
+      "category": "formulas",
+      "prompt": "in cell E2 write a formula that shows the sum of A2 and B2",
+      "score": 94,
+      "reason": "The code accurately uses Office JS APIs, fully addresses the request, would execute without runtime errors, and demonstrates a good approach by directly setting the formula without unnecessary helper functions.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "names.add",
+        "names.definedNames.add",
+        "tables.getCell"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"E2\").formulas = [[\"=A2+B2\"]];\nawait context.sync();"
+    },
+    {
+      "id": "L1-conditional-001",
+      "level": 1,
+      "category": "conditional formatting",
+      "prompt": "highlight cells in the Score column red if below 50",
+      "score": 77,
+      "reason": "A: 23\nThe code uses real Office JS APIs, but it doesn't handle the case where the 'Score' column is not the last column,",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "conditionalFormats"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values,rowCount\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"score\");\nif (ci === -1) throw new Error(\"Column 'Score' not found.\");\nfor (let i = 1; i < rows.length; i++) {\n  if (Number(rows[i][ci]) < 50) {\n    sheet.getRangeByIndexes(i, ci, 1, 1).format.fill.color = \"#FF0000\";\n  }\n}\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-conditional-formatting-easy-625",
+      "level": 1,
+      "category": "conditional formatting",
+      "prompt": "Highlight cells in the X column green if equal to 0",
+      "score": 77,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't handle the case where the column index is found, and it doesn't ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "conditionalFormats.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nfor (let i = 1; i < rows.length; i++) {\n  if (rows[i][ci] === 0) {\n    sheet.getRangeByIndexes(i, ci, 1, 1).format.fill.color = \"#32CD32\";\n  }\n}\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-conditional-formatting-easy-626",
+      "level": 1,
+      "category": "conditional formatting",
+      "prompt": "Highlight cells in the Y column red if equal to val",
+      "score": 78,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't handle the case when the value to compare is not a string, which",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "conditionalFormats.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"y\");\nif (ci === -1) throw new Error(\"Column 'Y' not found.\");\nfor (let i = 1; i < rows.length; i++) {\n  if (rows[i][ci] === \"val\") {\n    sheet.getRangeByIndexes(i, ci, 1, 1).format.fill.color = \"#FF0000\";\n  }\n}\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-conditional-formatting-easy-627",
+      "level": 1,
+      "category": "conditional formatting",
+      "prompt": "Highlight cells in the X column yellow if greater than 0",
+      "score": 77,
+      "reason": "A: 23\nThe code uses real Office JS APIs, but it doesn't handle the case where the value in the \"X\" column is not a numbe",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "conditionalFormats.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nfor (let i = 1; i < rows.length; i++) {\n  if (Number(rows[i][ci]) > 0) {\n    sheet.getRangeByIndexes(i, ci, 1, 1).format.fill.color = \"#FFFF00\";\n  }\n}\nawait context.sync();"
+    },
+    {
+      "id": "L1-data-001",
+      "level": 1,
+      "category": "data manipulation",
+      "prompt": "copy the data in columns A and B and paste it starting at column D",
+      "score": 74,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary error handling and assumes the worksheet is active.\n",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst src = sheet.getRange(\"A2:B3\");\nconst dst = sheet.getRange(\"D2\");\ndst.copyFrom(src, Excel.RangeCopyType.all, false, false);\nawait context.sync();"
+    },
+    {
+      "id": "L1-data-002",
+      "level": 1,
+      "category": "data manipulation",
+      "prompt": "clear all the content in column C",
+      "score": 88,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't handle the case where the active worksheet is not set, which cou",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"rowCount\");\nawait context.sync();\nsheet.getRange(\"C1:C\" + used.rowCount).clear(Excel.ClearApplyTo.contents);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-manipulation-easy-079",
+      "level": 1,
+      "category": "data manipulation",
+      "prompt": "Copy the value in cell A1 and paste it into cell B2",
+      "score": 89,
+      "reason": "A: 22\nThe code uses the correct Office JS APIs, but it lacks error handling for potential issues like the worksheet not ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.add",
+        "tables.getCell",
+        "tables.setValue"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst src = sheet.getRange(\"A1\");\nconst dst = sheet.getRange(\"B2\");\ndst.copyFrom(src, Excel.RangeCopyType.values, false, false);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-manipulation-easy-080",
+      "level": 1,
+      "category": "data manipulation",
+      "prompt": "Clear the content in cell A2",
+      "score": 94,
+      "reason": "The code accurately uses Office JS APIs, fully addresses the request, executes correctly in Excel Online, and demonstrates a good approach by not re-implementing helpers manually, but it could benefit from adding error handling for potential issues like the worksheet not being active.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.getCell",
+        "tables.setValue"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"A2\").clear(Excel.ClearApplyTo.contents);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-manipulation-easy-081",
+      "level": 1,
+      "category": "data manipulation",
+      "prompt": "Copy the value in cell B1 and paste it into cell A1",
+      "score": 72,
+      "reason": "The code lacks error handling and assumes the worksheet is active, which could lead to errors if the worksheet is not",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.getCell",
+        "tables.setValue"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"A1\").copyFrom(sheet.getRange(\"B1\"));\nawait context.sync();"
+    },
+    {
+      "id": "L1-sheet-001",
+      "level": 1,
+      "category": "sheet operations",
+      "prompt": "freeze the top row so the headers stay visible when scrolling",
+      "score": 90,
+      "reason": "A: 23\nThe code uses real Office JS APIs, but it lacks error handling for potential cases where the active worksheet is n",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "freezePanes"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.views.get(0).frozenRows = 1;\nawait context.sync();"
+    },
+    {
+      "id": "L1-sheet-002",
+      "level": 1,
+      "category": "sheet operations",
+      "prompt": "auto-fit the width of all columns to fit their content",
+      "score": 94,
+      "reason": "The code is mostly correct, complete, and would work as expected, but it doesn't use the available helpers for column auto-fitting.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "autofitColumns"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getUsedRange().autoFitColumns();\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-sheet-operations-easy-004",
+      "level": 1,
+      "category": "sheet operations",
+      "prompt": "Hide the first row so it doesn't take up space",
+      "score": 94,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, and would execute without runtime errors, but it doesn't use best practices or available helpers.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "freezePanes"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"1:1\").hide();\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-sheet-operations-easy-005",
+      "level": 1,
+      "category": "sheet operations",
+      "prompt": "Show only the values greater than 0 in column A",
+      "score": 94,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, executes without runtime errors, and uses the available helper applyColumnFilter, but could be improved with more robust error handling.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"a\");\nif (ci === -1) throw new Error(\"Column 'A' not found.\");\nconst values = rows.slice(1).filter(r => Number(r[ci]) > 0);\nawait applyColumnFilter(\"A\", values.map(v => v[ci]));"
+    },
+    {
+      "id": "gen-L1-sheet-operations-easy-006",
+      "level": 1,
+      "category": "sheet operations",
+      "prompt": "Sort the data in column A in ascending order",
+      "score": 67,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the `sortByColumn` method, which is not a standard Office JS API. ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nawait sortByColumn(ci, Excel.SortOrder.ascending);\nawait context.sync();"
+    },
+    {
+      "id": "L1-questions-001",
+      "level": 1,
+      "category": "question handling",
+      "prompt": "what does the VLOOKUP function do?",
+      "score": 82,
+      "reason": "The response accurately explains the VLOOKUP function, provides a clear breakdown of its syntax, and offers a relevant example, but it could be more concise and directly address the question without asking a follow-up question.",
+      "hasCode": false,
+      "codeExpected": false,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": null
+    },
+    {
+      "id": "L1-questions-002",
+      "level": 1,
+      "category": "question handling",
+      "prompt": "how many rows of data do I have?",
+      "score": 60,
+      "reason": "A: 22\nThe answer is factually correct but lacks precision in stating the exact number of rows.\n\nB: 20\nThe response is cl",
+      "hasCode": false,
+      "codeExpected": false,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": null
+    },
+    {
+      "id": "gen-L1-question-handling-easy-097",
+      "level": 1,
+      "category": "question handling",
+      "prompt": "What is the value in cell A1?",
+      "score": 0,
+      "reason": "The response does not provide any code, so it fails to address the request and does not demonstrate any understanding of Office JS APIs or best practices.",
+      "hasCode": false,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "names.add",
+        "names.get"
+      ],
+      "generatedCode": null
+    },
+    {
+      "id": "gen-L1-question-handling-easy-098",
+      "level": 1,
+      "category": "question handling",
+      "prompt": "Is cell B1 empty?",
+      "score": 85,
+      "reason": "The code is mostly correct but could benefit from optimization and adherence to best practices.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "dataValidation.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst b1 = sheet.getRange(\"B1\");\nawait b1.load(\"values\");\nawait context.sync();\nreturn b1.values[0][0] === \"\" ? \"Yes, B1 is empty.\" : \"No, B1 is not empty.\";"
+    },
+    {
+      "id": "gen-L1-question-handling-easy-099",
+      "level": 1,
+      "category": "question handling",
+      "prompt": "How many cells are there in the workbook?",
+      "score": 0,
+      "reason": "The response does not provide any code, so it fails to address the request, does not use real Office JS APIs, and does not demonstrate any approach or best practices.",
+      "hasCode": false,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.add",
+        "tables.getCell"
+      ],
+      "generatedCode": null
+    },
+    {
+      "id": "L1-edge-001",
+      "level": 1,
+      "category": "edge cases",
+      "prompt": "filter the Department column to show only Engineering",
+      "score": 47,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary error handling for the `applyColumnFilter` method, w",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"department\");\nif (ci === -1) throw new Error(\"Column 'Department' not found.\");\nawait applyColumnFilter(\"Department\", \"Engineering\");"
+    },
+    {
+      "id": "gen-L1-edge-cases-easy-085",
+      "level": 1,
+      "category": "edge cases",
+      "prompt": "filter the X column to show only values equal to 'val'",
+      "score": 47,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary filtering logic to achieve the desired result.\n\nB: 0",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "applyColumnFilter('X', 'val')"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nawait applyColumnFilter(\"X\", \"val\");"
+    },
+    {
+      "id": "gen-L1-edge-cases-easy-086",
+      "level": 1,
+      "category": "edge cases",
+      "prompt": "sort the Y column in ascending order",
+      "score": 77,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't utilize the available helper `applyColumnFilter` for filtering a",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "sortByColumn('Y', true)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"y\");\nif (ci === -1) throw new Error(\"Column 'Y' not found.\");\nawait sortByColumn(ci, Excel.SortOrder.ascending);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-edge-cases-easy-087",
+      "level": 1,
+      "category": "edge cases",
+      "prompt": "clear all filters from the X column",
+      "score": 72,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't check if the column index is within the valid range before passi",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "clearFilters()"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nawait clearFilters(ci);\nawait context.sync();"
+    },
+    {
+      "id": "L1-validation-001",
+      "level": 1,
+      "category": "data validation",
+      "prompt": "add a dropdown list to column C that only allows Low, Medium, or High",
+      "score": 78,
+      "reason": "A: 24\nThe code uses real Office JS APIs, but it does not handle the case where the worksheet is not active.\n\nB: 25\nThe c",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values,rowCount\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"priority\");\nif (ci === -1) throw new Error(\"Column 'Priority' not found.\");\nconst options = [\"Low\", \"Medium\", \"High\"];\nconst dv = sheet.dataValidations.add(Excel.DataValidationType.list, Excel.DataValidationConstraint.list(options), used.getCellByIndex(2, ci));\ndv.errorStyle = Excel.ErrorStyle.stop;\ndv.promptTitle = \"Select Priority\";\ndv.prompt = \"Select a priority level\";\ndv.showInput = true;\ndv.showErrorMessage = true;\nawait context.sync();"
+    },
+    {
+      "id": "L1-validation-002",
+      "level": 1,
+      "category": "data validation",
+      "prompt": "make sure column B only accepts whole numbers between 1 and 100",
+      "score": 71,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the validation range specification, which is crucial for data vali",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "dataValidation"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values, columnCount\");\nawait context.sync();\nconst hdr = used.values[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"score\");\nif (ci === -1) throw new Error(\"Column 'Score' not found.\");\nawait applyDataValidation(ci, Excel.ValidationType.wholeNumber);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-validation-easy-097",
+      "level": 1,
+      "category": "data validation",
+      "prompt": "add a dropdown list to column A that only allows 'yes'",
+      "score": 77,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't handle the case when the column index is 0, which would cause an",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "dataValidation.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values,rowCount\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"x\");\nif (ci === -1) throw new Error(\"Column 'X' not found.\");\nconst dataValidation = Excel.DataValidation.createFormulaOneCell(\n  Excel.ValidationType.list,\n  \"yes\"\n);\nsheet.getRangeByIndexes(1, ci, rows.length - 1, 1).dataValidation = dataValidation;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-validation-easy-098",
+      "level": 1,
+      "category": "data validation",
+      "prompt": "make sure column B only accepts whole numbers between 1 and 5",
+      "score": 88,
+      "reason": "The code could be optimized by removing unnecessary load/sync operations and using available helpers to implement",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "dataValidation.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values,rowCount\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"y\");\nif (ci === -1) throw new Error(\"Column 'Y' not found.\");\nconst min = 1;\nconst max = 5;\nconst values = rows.slice(1).map(r => r[ci]);\nconst validValues = values.filter(v => Number(v) >= min && Number(v) <= max);\nconst invalidValues = values.filter(v => !validValues.includes(v));\nif (invalidValues.length) {\n  throw new Error(\"Invalid values found in column Y: \" + invalidValues.join(\", \"));\n}\nconst dv = sheet.dataValidations.add(Excel.DataValidationType.wholeNumber, Excel.DataValidationConstraint.between(min, max), Excel.ValidationAlertStyle.stop);\ndv.errorStyle = Excel.ErrorStyle.warning;\ndv.errorTitle = \"Invalid value\";\ndv.error = \"Please enter a whole number between 1 and 5.\";\ndv.applyTo = Excel.DataValidationApplyTo.cells;\ndv.formula = [{ formula: `[>1, <=5]` }];\ndv.columnIndex = ci;\ndv.load(\"errorStyle, errorTitle, error, applyTo, formula, columnIndex\");\nawait context.sync();\ndv.errorStyle.load();\nawait context.sync();\ndv.errorTitle.load();\nawait context.sync();\ndv.error.load();\nawait context.sync();\ndv.applyTo.load();\nawait context.sync();\ndv.formula.load();\nawait context.sync();\ndv.columnIndex.load();\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-data-validation-easy-099",
+      "level": 1,
+      "category": "data validation",
+      "prompt": "add a dropdown list to column C that only allows 'low'",
+      "score": 67,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it's missing the `Excel.ValidationType` enum value, which should be `Excel.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "dataValidation.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst used = sheet.getUsedRange();\nused.load(\"values\");\nawait context.sync();\nconst rows = used.values;\nconst hdr = rows[0].map(h => String(h).toLowerCase().trim());\nconst ci = hdr.indexOf(\"z\");\nif (ci === -1) throw new Error(\"Column 'Z' not found.\");\nawait applyDataValidation(ci, Excel.ValidationType.list, [\"low\"]);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-Hyperlinks-easy-007",
+      "level": 1,
+      "category": "Hyperlinks",
+      "prompt": "Add a hyperlink to cell A1 with the text 'Link' that links to https://www.example.com",
+      "score": 65,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it's missing the `await context.sync()` call after setting the hyperlink, w",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.getRange('A1').hyperlinks.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst cell = sheet.getRange(\"A1\");\ncell.load(\"values\");\nawait context.sync();\ncell.values = [[\"Link\"]];\ncell.hyperlinks.add(\"https://www.example.com\", \"Link\");\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-Hyperlinks-easy-008",
+      "level": 1,
+      "category": "Hyperlinks",
+      "prompt": "Create a hyperlink in cell B1 to https://www.example.org with the display text 'Click here'",
+      "score": 86,
+      "reason": "The code is mostly correct but could be improved with better handling of",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.getRange('B1').hyperlinks.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst cell = sheet.getRange(\"B1\");\ncell.load(\"values\");\nawait context.sync();\ncell.values = [[\"=HYPERLINK(\\\"https://www.example.org\\\", \\\"Click here\\\")\"]];\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-Hyperlinks-easy-009",
+      "level": 1,
+      "category": "Hyperlinks",
+      "prompt": "Add a hyperlink to cell A1 that links to https://www.example.net",
+      "score": 89,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the workbook object initialization, which is necessary for the wor",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.getRange('A1').hyperlinks.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst hyperlink = {\n  text: \"X\",\n  address: \"https://www.example.net\",\n  linkLocation: Excel.HyperlinkLocation.external,\n  screenTip: \"Example Website\"\n};\nsheet.getRange(\"A1\").hyperlinks.add(hyperlink);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-Page-Layout-easy-095",
+      "level": 2,
+      "category": "Page Layout",
+      "prompt": "Set the page margins to 1 inch for a new worksheet.",
+      "score": 89,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it doesn't handle the case where the worksheet already exists, which could ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.setPageMargins(1)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.add();\nsheet.pageSetup.margins.left = 1;\nsheet.pageSetup.margins.right = 1;\nsheet.pageSetup.margins.top = 1;\nsheet.pageSetup.margins.bottom = 1;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-Page-Layout-easy-096",
+      "level": 2,
+      "category": "Page Layout",
+      "prompt": "Insert a page break after row 2 in a worksheet with a single row of data.",
+      "score": 47,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it incorrectly assumes the row index is 3 instead of 4, as row indices in E",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.insertPageBreak(2)"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"3:3\").insertPageBreak(Excel.BreakType.pageBreak, Excel.BreakPosition.before);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-Page-Layout-easy-097",
+      "level": 2,
+      "category": "Page Layout",
+      "prompt": "Set the paper size to A4 for a new worksheet.",
+      "score": 94,
+      "reason": "The code correctly uses Office JS APIs, fully addresses the request, would execute without runtime errors, and uses a straightforward approach, but could benefit from using the `await context.sync()` call within a try-catch block for better error handling.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "workbook.setPaperSize('A4')"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.add();\nawait sheet.pageSetup.paperSize = Excel.PaperSize.a4;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-tables-easy-264",
+      "level": 2,
+      "category": "tables",
+      "prompt": "Create a table with one column and one row of data",
+      "score": 42,
+      "reason": "The code is partially correct but lacks the actual implementation of the createTable method, and it does not follow best practices by reusing existing helpers.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait createTable(\"A1:A1\");"
+    },
+    {
+      "id": "gen-L2-tables-easy-265",
+      "level": 2,
+      "category": "tables",
+      "prompt": "Insert a table with a header into an existing worksheet",
+      "score": 40,
+      "reason": "A: 18\nThe code uses the correct Office JS API, `createTable`, but lacks the necessary parameters to specify the table's ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait createTable(\"A1:B2\");"
+    },
+    {
+      "id": "gen-L2-tables-easy-266",
+      "level": 2,
+      "category": "tables",
+      "prompt": "Create a table with one column and two rows of data",
+      "score": 40,
+      "reason": "The code does not fully address the request as it does not create a table with one column and two rows of data, and it lacks the actual table creation logic.",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "tables.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nawait createTable(\"A1:C2\");"
+    },
+    {
+      "id": "gen-L1-Shapes-easy-094",
+      "level": 1,
+      "category": "Shapes",
+      "prompt": "Insert a circle shape in cell A1 of a worksheet with no data",
+      "score": 60,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it's missing the actual insertion of the shape into the cell, which is the ",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nsheet.getRange(\"A1\").load(\"values\");\nawait context.sync();\nconst shape = workbook.shapes.add(Excel.ShapeType.circle, Excel.InsertShapePosition.relativeToCell, \"A1\", 1, 1, 1, 1);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-Shapes-easy-095",
+      "level": 1,
+      "category": "Shapes",
+      "prompt": "Insert a square shape in cell A1 of a worksheet with a single data row",
+      "score": 71,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary context to determine the correct position of the sha",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst shape = sheet.shapes.add(Excel.ShapeType.square, Excel.Range.fromA1());\nshape.top = 0;\nshape.left = 0;\nshape.width = 100;\nshape.height = 100;\nawait context.sync();"
+    },
+    {
+      "id": "gen-L1-Shapes-easy-096",
+      "level": 1,
+      "category": "Shapes",
+      "prompt": "Insert a triangle shape in cell A1 of a worksheet with a header row",
+      "score": 40,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it lacks the necessary logic to insert the triangle shape in cell A1 of a w",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst shape = workbook.shapes.add(Excel.ShapeType.triangle, \"A1\", Excel.ShapeOrientation.mixed);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-named-ranges-easy-079",
+      "level": 2,
+      "category": "named ranges",
+      "prompt": "Create a named range called SingleValue that covers the cell A1",
+      "score": 74,
+      "reason": "The code's main flaw is its incorrect use of the OFFSET",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst range = sheet.getRange(\"A1\");\nrange.load(\"address\");\nawait context.sync();\nconst name = \"SingleValue\";\nconst formula = `=OFFSET(${range.address},0,0,1,1)`;\nsheet.names.add(name, formula);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-named-ranges-easy-080",
+      "level": 2,
+      "category": "named ranges",
+      "prompt": "Create a named range called MyRange that covers the cells A1 and A2",
+      "score": 88,
+      "reason": "A: 23\nThe code uses real Office JS APIs, but it lacks the `load` method call for the `definedName` object, which is nece",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": false,
+      "missingPatterns": [
+        "names.add"
+      ],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst range = sheet.getRange(\"A1:A2\");\nrange.load(\"address\");\nawait context.sync();\nconst name = \"MyRange\";\nconst definedName = workbook.definedNames.add(name, range.address, true);\nawait context.sync();"
+    },
+    {
+      "id": "gen-L2-named-ranges-easy-081",
+      "level": 2,
+      "category": "named ranges",
+      "prompt": "Create a named range called TopLeft that covers the cell A1",
+      "score": 85,
+      "reason": "A: 22\nThe code uses real Office JS APIs, but it's missing the workbook context initialization.\n\nB: 25\nThe code fully add",
+      "hasCode": true,
+      "codeExpected": true,
+      "patternPass": true,
+      "missingPatterns": [],
+      "generatedCode": "const sheet = workbook.worksheets.getActiveWorksheet();\nconst range = sheet.getRange(\"A1\");\nrange.load(\"address\");\nawait context.sync();\nconst addr = range.address;\nconst name = \"TopLeft\";\nawait workbook.names.add(name, addr);\nawait context.sync();"
+    }
+  ]
+}
